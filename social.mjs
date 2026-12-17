@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS members(room TEXT,uid TEXT,PRIMARY KEY(room,uid));
 CREATE TABLE IF NOT EXISTS room_messages(mid INTEGER PRIMARY KEY AUTOINCREMENT,room TEXT NOT NULL,sender TEXT NOT NULL,body TEXT NOT NULL,created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS edited(scope TEXT,mid INTEGER,at INTEGER,PRIMARY KEY(scope,mid));
 CREATE TABLE IF NOT EXISTS reactions(scope TEXT,mid INTEGER,uid TEXT,emoji TEXT,PRIMARY KEY(scope,mid,uid));`);
-const catalog=[['rose','Роза','🌹'],['bear','Мишка','🧸'],['heart','Сердце','💝'],['gem','Кристалл','💎'],['crown','Корона','👑'],['rocket','Ракета','🚀']].map(([key,name,emoji])=>({key,name,emoji}));
+const catalog=[['rose','Роза','🌹'],['bear','Мишка','🧸'],['heart','Сердце','💝'],['gem','Кристалл','💎','GramDiamond'],['crown','Корона','👑'],['rocket','Ракета','🚀'],['cake','Торт','','Cake'],['diamond','Бриллиант','','Diamond'],['celebrate','Праздник','','Celebrate'],['anvil','Наковальня','','Anvil']].map(([key,name,emoji,animation])=>({key,name,emoji,animation:animation||null,legacy:!animation}));
 const user=n=>get('SELECT id,name,username,bio FROM users WHERE username=?',String(n||'').replace(/^@/,''));
 const member=(id,uid)=>get('SELECT 1 FROM members WHERE room=? AND uid=?',id,uid);
 const room=id=>get('SELECT * FROM rooms WHERE id=?',id);
