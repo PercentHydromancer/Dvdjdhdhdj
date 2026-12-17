@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-export function social(app,db){
+export function social(app,db,admins=new Set()){
 const get=(s,...a)=>db.prepare(s).get(...a),all=(s,...a)=>db.prepare(s).all(...a),run=(s,...a)=>db.prepare(s).run(...a),err=(r,t,c=400)=>r.status(c).json({error:t});
 db.exec(`CREATE TABLE IF NOT EXISTS appearance(uid TEXT PRIMARY KEY,theme TEXT NOT NULL,avatar TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS gifts(id INTEGER PRIMARY KEY AUTOINCREMENT,kind TEXT NOT NULL,owner TEXT NOT NULL,sender TEXT NOT NULL,created INTEGER NOT NULL,collectible INTEGER NOT NULL,visible INTEGER DEFAULT 1);
@@ -16,7 +16,7 @@ const room=id=>get('SELECT * FROM rooms WHERE id=?',id);
 const giftRows=(id,own)=>all('SELECT id,kind,collectible,visible,created FROM gifts WHERE owner=? '+(own?'':'AND visible=1')+' ORDER BY id DESC LIMIT 200',id);
 app.get('/api/social/me',(q,r)=>r.json(get('SELECT theme,avatar FROM appearance WHERE uid=?',q.uid)||{theme:'system',avatar:''}));
 app.post('/api/social/appearance',(q,r)=>{const theme=q.body.theme,avatar=String(q.body.avatar||'');if(!['system','light','dark','ocean','violet'].includes(theme)||avatar.length>120000||(avatar&&!/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(avatar)))return err(r,'Некорректные настройки');run('INSERT INTO appearance VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET theme=excluded.theme,avatar=excluded.avatar',q.uid,theme,avatar);r.json({ok:true})});
-app.get('/api/social/user/:id',(q,r)=>{const u=get('SELECT id,name,username,bio FROM users WHERE id=?',q.params.id);if(!u)return err(r,'Не найден',404);r.json({...u,avatar:get('SELECT avatar FROM appearance WHERE uid=?',u.id)?.avatar||'',gifts:giftRows(u.id,u.id===q.uid)})});
+app.get('/api/social/user/:id',(q,r)=>{const u=get('SELECT id,name,username,bio FROM users WHERE id=?',q.params.id);if(!u)return err(r,'Не найден',404);r.json({...u,isAdmin:admins.has(String(get('SELECT tg FROM users WHERE id=?',u.id)?.tg)),avatar:get('SELECT avatar FROM appearance WHERE uid=?',u.id)?.avatar||'',gifts:giftRows(u.id,u.id===q.uid)})});
 app.get('/api/social/catalog',(_,r)=>r.json(catalog));
 app.get('/api/social/gifts',(q,r)=>r.json(giftRows(q.uid,true)));
 app.post('/api/social/gift',(q,r)=>{const u=user(q.body.username),kind=catalog.find(x=>x.key===q.body.kind);if(!u||u.id===q.uid||!kind)return err(r,'Выберите другого пользователя и подарок');const day=new Date().toISOString().slice(0,10);db.exec('BEGIN IMMEDIATE');try{if((get('SELECT total FROM gift_quota WHERE uid=? AND day=?',q.uid,day)?.total||0)>=10){db.exec('ROLLBACK');return err(r,'Лимит 10 подарков в день',429)}run('INSERT INTO gift_quota VALUES(?,?,1) ON CONFLICT(uid,day) DO UPDATE SET total=total+1',q.uid,day);const x=run('INSERT INTO gifts(kind,owner,sender,created,collectible) VALUES(?,?,?,?,?)',kind.key,u.id,q.uid,Date.now(),q.body.collectible===true?1:0);db.exec('COMMIT');r.json({id:Number(x.lastInsertRowid)})}catch(e){db.exec('ROLLBACK');throw e}});
