@@ -12,3 +12,6 @@ Node.js 22.13+. npm install; скопируйте .env.example в .env, запо
 
 ## 0.3
 11 original Telegram Web A TGS assets copied byte-for-byte; upstream license and attribution in public/upstream. Lottie player, original empty states and gift celebration, built-in animated sticker selector, public sticker set import via bot getStickerSet, TGS/WebP/WebM message rendering. First 120 pack entries cached in database, first 30 displayed in selector. No calls or voice messages. Gift catalog artwork remains unchanged; actual Telegram gift/NFT assets not imported. Full iOS transitions not ported. Runtime testing pending.
+
+## 0.4
+Eight original SVG icons wired into navigation and conversation controls. Exact upstream Button and Transition TSX/SCSS saved in upstream-source/ui, not compiled or mounted: they depend on Telegram Web A's runtime and style system. This is not an exact iOS client. Authentication remains DwelGram-specific. No calls, voice or admin panel. Testing pending.

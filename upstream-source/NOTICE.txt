@@ -1,0 +1,20 @@
+Original Telegram Web A source files, commit 37a8b9bbb9e62ca712076eb5a40799ebfd5405e9. https://github.com/Ajaxy/telegram-tt
+Original paths: src/assets/font-icons/ and src/components/ui/. Git object hashes below. Icons are used in DwelGram; components are preserved as source references only, not compiled. Upstream license: public/upstream/LICENSE. DwelGram is independent; third party artwork rights remain with respective owners.
+{
+  "icons": {
+    "message.svg": "469a8fd8b6849bf1ff0994f4a229f004ef8fb8bd",
+    "group.svg": "e7626819b8e1325eef16becad51b30554c291936",
+    "gift.svg": "4ab4a3004ac366870e312e3c309eb04c8c37853d",
+    "settings.svg": "d580d2a7cf2957c945de533b8c1da19cd991f3ae",
+    "arrow-left.svg": "70818ac3f571798b0edc85d4904a3ec34918fb63",
+    "send.svg": "4a7cca2abfeb7bd463be2cc346d668dc5232fbba",
+    "stickers.svg": "f12e445f530585b003f59771ea8b5f1984e90890",
+    "search.svg": "fe7b241227aaa8beb5c8320b528724e424b4e377"
+  },
+  "components": {
+    "Button.tsx": "8dbd0fbf9853cf3629087da8c4021c5afd4fd542",
+    "Button.scss": "de763cb499a5dcfadbe75c0ee386fcc16d516470",
+    "Transition.tsx": "2fa978166684464770639829edee57381bd56363",
+    "Transition.scss": "b3c4bb9e427648caa3c0bbd1c77b2c1fab627148"
+  }
+}
