@@ -15,3 +15,6 @@ Node.js 22.13+. npm install; скопируйте .env.example в .env, запо
 
 ## 0.4
 Eight original SVG icons wired into navigation and conversation controls. Exact upstream Button and Transition TSX/SCSS saved in upstream-source/ui, not compiled or mounted: they depend on Telegram Web A's runtime and style system. This is not an exact iOS client. Authentication remains DwelGram-specific. No calls, voice or admin panel. Testing pending.
+
+## 0.4
+12 original SVG icons from Telegram Web A are used in the independent DwelGram UI. Exact upstream Button and Transition TSX/SCSS files are retained in upstream-source for future porting; these require Telegram's runtime and are not yet executed. Original asset licenses retained in public/upstream. Full iOS UI and gift models remain unported. No calls, voice messages or admin panel. Runtime testing pending.

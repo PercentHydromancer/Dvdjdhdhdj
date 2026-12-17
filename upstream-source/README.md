@@ -1,0 +1,1 @@
+Unmodified source components from https://github.com/Ajaxy/telegram-tt/tree/37a8b9bbb9e62ca712076eb5a40799ebfd5405e9/src/components/ui . License in ../public/upstream/LICENSE. These are reference source, not standalone runtime modules.
