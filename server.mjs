@@ -1,4 +1,5 @@
 import express from 'express';
+import {social} from './social.mjs';
 import cookieParser from 'cookie-parser';
 import {rateLimit} from 'express-rate-limit';
 import {DatabaseSync} from 'node:sqlite';
@@ -16,7 +17,7 @@ const get=(s,...a)=>db.prepare(s).get(...a),run=(s,...a)=>db.prepare(s).run(...a
 const hash=s=>createHmac('sha256',APP_SECRET).update(s).digest('hex');
 async function botApi(method,body){const r=await fetch('https://api.telegram.org/bot'+BOT_TOKEN+'/'+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(45000)});const j=await r.json();if(!j.ok)throw Error('Bot API error');return j.result}
 const tell=(chat_id,text)=>botApi('sendMessage',{chat_id,text});
-const app=express();app.disable('x-powered-by');app.use(express.json({limit:'16kb'}),cookieParser());app.use((req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'"});if(req.method!=='GET'&&req.get('sec-fetch-site')==='cross-site')return res.sendStatus(403);next()});
+const app=express();app.disable('x-powered-by');app.use(express.json({limit:'160kb'}),cookieParser());app.use((req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'"});if(req.method!=='GET'&&req.get('sec-fetch-site')==='cross-site')return res.sendStatus(403);next()});
 app.use('/api',rateLimit({windowMs:60000,limit:150}),(_,r,n)=>{r.set('Cache-Control','no-store');n()});
 app.get('/api/config',(_,r)=>r.json({bot:BOT_USERNAME}));
 app.post('/api/code',rateLimit({windowMs:60000,limit:5}),async(req,res)=>{const id=String(req.body.id||'').toUpperCase(),u=get('SELECT * FROM users WHERE id=?',id),old=get('SELECT expires FROM codes WHERE id=?',id);if(u&&(!old||old.expires<Date.now()+240000)){const code=String(randomInt(100000,1000000));run('INSERT OR REPLACE INTO codes VALUES(?,?,?,0)',id,hash(id+':'+code),Date.now()+300000);try{await tell(u.tg,'Код входа только в DwelGram: '+code+'. Действует 5 минут. Это не код Telegram.')}catch{run('DELETE FROM codes WHERE id=?',id)}}res.json({ok:true})});
@@ -29,5 +30,6 @@ app.get('/api/chats',(req,res)=>res.json(all('SELECT u.id,u.username,u.name,MAX(
 app.get('/api/messages/:id',(req,res)=>res.json(all('SELECT * FROM (SELECT mid,sender,body,created FROM messages WHERE (sender=? AND recipient=?) OR (sender=? AND recipient=?) ORDER BY mid DESC LIMIT 100) ORDER BY mid',req.uid,req.params.id,req.params.id,req.uid)));
 app.post('/api/messages/:id',(req,res)=>{const body=String(req.body.body||'').trim();if(!body||body.length>4000||req.params.id===req.uid||!get('SELECT id FROM users WHERE id=?',req.params.id))return res.sendStatus(400);run('INSERT INTO messages(sender,recipient,body,created) VALUES(?,?,?,?)',req.uid,req.params.id,body,Date.now());res.json({ok:true})});
 app.post('/api/logout',(req,res)=>{run('DELETE FROM sessions WHERE hash=?',hash(req.cookies.dg_session));res.clearCookie('dg_session',{path:'/'}).json({ok:true})});
+social(app,db);
 app.use(express.static('public'));app.listen(Number(process.env.PORT||3000),'0.0.0.0');
 async function poll(){let offset=0;for(;;){try{for(const u of await botApi('getUpdates',{offset,timeout:25,allowed_updates:['message']})){offset=u.update_id+1;const m=u.message;if(!m||m.chat.type!=='private'||!m.from||m.from.is_bot)continue;const tg=String(m.from.id),cmd=(m.text||'').split(/\s/)[0].split('@')[0];if(!['/start','/id7','/id380','/id888'].includes(cmd))continue;const old=get('SELECT id FROM users WHERE tg=?',tg);if(old){await tell(tg,'Ваш внутренний ID DwelGram: '+old.id);continue}if(cmd==='/start'){await tell(tg,'DwelGram — отдельный мессенджер. Выберите ID: /id7 или /id380'+(admins.has(tg)?' или /id888':''));continue}const p=cmd.slice(3);if(p==='888'&&!admins.has(tg)){await tell(tg,'Только для администраторов');continue}let id;do{id='DG-'+p+'-'+randomBytes(6).toString('hex').toUpperCase()}while(get('SELECT id FROM users WHERE id=?',id));run('INSERT INTO users(id,tg) VALUES(?,?)',id,tg);await tell(tg,'Ваш ID DwelGram: '+id+'\nЭто не телефонный номер. Код запрашивается на сайте DwelGram.')}}catch{await new Promise(r=>setTimeout(r,3000))}}}poll();
