@@ -18,3 +18,6 @@ Eight original SVG icons wired into navigation and conversation controls. Exact 
 
 ## 0.4
 12 original SVG icons from Telegram Web A are used in the independent DwelGram UI. Exact upstream Button and Transition TSX/SCSS files are retained in upstream-source for future porting; these require Telegram's runtime and are not yet executed. Original asset licenses retained in public/upstream. Full iOS UI and gift models remain unported. No calls, voice messages or admin panel. Runtime testing pending.
+
+## 0.5
+Copyable internal numeric account alias (+7, +380, administrator +888, six trailing digits), separate sign-in codes; preserves old IDs and database. Original Telegram Web A pattern and preview assets; independent DwelGram registration with explicit branding. Not a Telegram login. Runtime testing pending.
