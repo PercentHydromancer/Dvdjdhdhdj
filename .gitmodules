@@ -1,0 +1,3 @@
+[submodule "vendor/telegram-ios"]
+	path = vendor/telegram-ios
+	url = https://github.com/PercentHydromancer/Telegram-iOS.git
