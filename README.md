@@ -9,3 +9,6 @@ Node.js 22.13+. npm install; скопируйте .env.example в .env, запо
 
 ## 0.2
 Группы и каналы (приглашение по username, публикации канала только владельцем), реакции, изменение и удаление сообщений, аватарки, 5 тем, виртуальные подарки и коллекционные номера, передача и видимость подарков. Подарки бесплатные, не блокчейн NFT, без денежной стоимости. Лимит 10 отправок в день. Без админ-панели. Звонки, голосовые сообщения, оригинальные анимации и Telegram API не добавлены. Нужны тесты и запуск с ботом.
+
+## 0.3
+11 original Telegram Web A TGS assets copied byte-for-byte; upstream license and attribution in public/upstream. Lottie player, original empty states and gift celebration, built-in animated sticker selector, public sticker set import via bot getStickerSet, TGS/WebP/WebM message rendering. First 120 pack entries cached in database, first 30 displayed in selector. No calls or voice messages. Gift catalog artwork remains unchanged; actual Telegram gift/NFT assets not imported. Full iOS transitions not ported. Runtime testing pending.

@@ -1,0 +1,14 @@
+Original TGS assets from Telegram Web A, https://github.com/Ajaxy/telegram-tt/tree/37a8b9bbb9e62ca712076eb5a40799ebfd5405e9/src/assets/tgs . Copied byte-for-byte; Git blob hashes listed below. Upstream LICENSE retained; artwork may have separate rights, no claim of affiliation or trademark permission. Public sticker packs imported on request through Telegram Bot API; rights remain with their respective creators. DwelGram is independent.
+{
+  "SearchingDuck": "1cde51426d640fc5ed44f94df27a589eacc73062",
+  "DuckNothingFound": "62a21279fb766aa9aa25ddc077936f2f51f34031",
+  "DuckCake": "521978d6d9bc5393748ac1ae373f1f5bbf887fb1",
+  "Congratulations": "fe9704d9d39c6076ec79c29c7caaef1fb9bcc219",
+  "DiscussionGroupsDucks": "97f99319211b5fb1dbc681612285393af6238547",
+  "PartyPopper": "d1112ecbe732edca653edd932309de28c6393ea6",
+  "Flame": "01661129813aa5be2425883bfb6037a07abaa77b",
+  "BlueDiamond": "c18614b1d141016290842c770d4b046d1f97629b",
+  "StarReaction": "2b5234fd500470cb2844a494a513c0042a8e0f51",
+  "StarReactionEffect": "2cad9593e3ff9480050e5c66c2679013be84e1c3",
+  "UtyanDisappear": "1e263b7c410f642b19ce86608f419a9dc40a68d6"
+}
