@@ -1,4 +1,4 @@
-const DG_ASSETS=['SearchingDuck','DuckNothingFound','DuckCake','Congratulations','DiscussionGroupsDucks','PartyPopper','Flame','BlueDiamond','StarReaction','StarReactionEffect','UtyanDisappear'];
+const DG_ASSETS=['IntroPhone','SearchingDuck','DuckNothingFound','DuckCake','Congratulations','DiscussionGroupsDucks','PartyPopper','Flame','BlueDiamond','StarReaction','StarReactionEffect','UtyanDisappear'];
 const dgAnimations=new Map(),dgPlayers=new Map();
 const dgReduced=matchMedia('(prefers-reduced-motion: reduce)');
 async function dgData(name){if(!DG_ASSETS.includes(name))throw Error('Unknown animation');if(!dgAnimations.has(name)){const p=fetch('/upstream/'+name+'.tgs').then(async r=>{if(!r.ok)throw Error('Animation unavailable');return JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text())});dgAnimations.set(name,p);p.catch(()=>dgAnimations.delete(name))}return structuredClone(await dgAnimations.get(name))}

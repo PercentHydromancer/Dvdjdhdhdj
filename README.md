@@ -21,3 +21,6 @@ Eight original SVG icons wired into navigation and conversation controls. Exact 
 
 ## 0.5
 Copyable internal numeric account alias (+7, +380, administrator +888, six trailing digits), separate sign-in codes; preserves old IDs and database. Original Telegram Web A pattern and preview assets; independent DwelGram registration with explicit branding. Not a Telegram login. Runtime testing pending.
+
+## 0.6
+Independent DwelGram welcome and internal-account onboarding for mobile Safari; original iOS IntroPhone.tgs from TelegramMessenger/Telegram-iOS commit 4334a025cfdfcbf10ed5d98d5f07914797e7c19f. Three unmodified Swift reference files retained under upstream-source/ios, not executable in browser. Upstream project license and asset rights apply. No real Telegram credentials accepted. Runtime visual verification pending.
